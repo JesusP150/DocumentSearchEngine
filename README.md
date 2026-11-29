@@ -1,32 +1,39 @@
-#  Document Search Engine
+# Document Search
 
-Course project showing how natural language processing can help users find relevant information within a collection of documents.
+Search PDFs using natural-language questions. The app reads scanned text with
+OCR and compares semantic search with keyword search. Results show matching
+passages and their original document pages.
 
+## Setup
 
-## Overview
+Install **Python 3.11 or newer**. Extract this folder and open a terminal inside it.
 
-The application will allow users to upload documents and search them using natural language questions. It will return ranked passages with the original document name and page number.
+### Mac
 
-The project will compare semantic search against a keyword-based search baseline to evaluate when each approach retrieves useful information.
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python run.py
+```
 
-## Problem Statement
+### Windows Command Prompt
 
-People often describe a topic using different words than those used in a document. A search system that relies on matching words can miss relevant information.
+```bat
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
+.venv\Scripts\python.exe run.py
+```
 
-For example:
+Open **http://127.0.0.1:8000**. Upload a PDF or load the sample collection,
+click **Prepare semantic search**, then enter a question.
 
-- **Question:** “Can I turn in my homework late?”
-- **Relevant passage:** “Assignments submitted after the deadline receive a 10% deduction per day.”
+The first run needs internet access to download the models. Keep the terminal
+open while using the app. Press **Ctrl+C** to stop it.
 
-The goal is to retrieve this passage despite differences in wording.
+## Citations and acknowledgements
 
-
-## Implementation Plan
-
-1. Implement PDF extraction and passage generation.
-2. Build the keyword-search baseline.
-3. Integrate the  model and similarity search.
-4. Create a minimal upload and search interface.
-5. Build the evaluation set and run comparisons.
-6. Document results, limitations, and conclusions.
-
+Uses [Docling](https://github.com/docling-project/docling),
+[Sentence Transformers](https://sbert.net/),
+[PyMuPDF](https://pymupdf.readthedocs.io/) and
+[FastAPI](https://fastapi.tiangolo.com/).
+Development used OpenAI Codex assistance.
