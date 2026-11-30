@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Document Search</title>
+    <link rel="stylesheet" href="/static/style.css?v=ocr-v2" />
+    <script src="/static/app.js?v=ocr-v2" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="brand-mark" aria-hidden="true">ds<span>↗</span></span
+        ><span>Document Search</span></a
+      >
+    </header>
+    <div class="shell">
+      <aside>
+        <label class="dropzone" id="dropzone" for="files"
+          ><span class="upload-symbol" aria-hidden="true">↑</span
+          ><strong>Add PDF documents</strong><small>30 MB · 400 pages max</small
+          ><input id="files" type="file" accept=".pdf,application/pdf" multiple
+        /></label>
+        <button id="demo" class="button secondary full">
+          Load reference documents <span>↗</span>
+        </button>
+        <div class="aside-divider"></div>
+        <div id="index-state" class="index-state">Checking index…</div>
+        <button id="index" class="button primary full">Prepare semantic search</button>
+      </aside>
+      <main>
+        <h1 class="sr-only">Document Search</h1>
+        <div id="notice" role="status" aria-live="polite" hidden></div>
+        <div class="stats">
+          <div><span id="stat-documents">0</span><small>Documents</small></div>
+          <div><span id="stat-pages">0</span><small>Pages</small></div>
+          <div><span id="stat-passages">0</span><small>Passages</small></div>
+        </div>
+        <nav class="tabs" aria-label="Workspace views">
+          <button class="tab active" data-tab="search" aria-current="page">
+            Search</button
+          ><button class="tab" data-tab="library">Document library</button>
+        </nav>
+        <section id="view-search">
+          <form id="search-form">
+            <label for="query" class="sr-only">Search documents</label>
+            <div class="search-bar">
+              <span class="search-symbol" aria-hidden="true">⌕</span
+              ><input
+                id="query"
+                placeholder="Search documents…"
+                maxlength="2000"
+                required
+                autocomplete="off"
+              /><button class="button primary" type="submit">
+                Search <span>→</span>
+              </button>
+            </div>
+            <div class="search-options">
+              <label
+                >Method
+                <select id="method">
+                  <option value="compare">Compare both</option>
+                  <option value="semantic">Semantic</option>
+                  <option value="bm25">Keyword · BM25</option>
+                </select></label
+              ><label
+                >Results
+                <select id="top-k">
+                  <option value="3">3</option>
+                  <option value="5" selected>5</option>
+                  <option value="10">10</option>
+                </select></label
+              ><label
+                >Documents
+                <select id="document-filter">
+                  <option value="">All documents</option>
+                </select></label
+              >
+            </div>
+          </form>
+          <div id="results" class="results">
+            <div class="empty"><p>Enter a search to see results.</p></div>
+          </div>
+          <div id="answer-area" hidden>
+            <button id="answer-button" class="button secondary">
+              Draft answer from these sources
+            </button>
+            <div id="answer-output"></div>
+          </div>
+        </section>
+        <section id="view-library" hidden>
+          <h2 class="sr-only">Document library</h2>
+          <div class="section-toolbar">
+            <a class="button secondary" href="/api/export" download
+              >Export passages ↓</a
+            >
+          </div>
+          <div id="library"></div>
+        </section>
+      </main>
+    </div>
+    <dialog id="inspector">
+      <div class="dialog-heading">
+        <h2 id="inspector-title"></h2>
+        <button
+          id="close-inspector"
+          class="icon-button"
+          aria-label="Close source inspector"
+        >
+          ×
+        </button>
+      </div>
+      <div class="inspector-controls">
+        <label for="inspect-page">Page</label
+        ><select id="inspect-page"></select
+        ><a id="original-pdf" class="text-link" target="_blank" rel="noopener"
+          >Open original PDF ↗</a
+        >
+      </div>
+      <div id="inspector-warnings"></div>
+      <div class="inspector-grid">
+        <div class="page-panel">
+          <img id="page-image" alt="Original document page" />
+        </div>
+        <div class="extraction-panel">
+          <h3>Passages</h3>
+          <div id="passage-list"></div>
+          <h3>Images</h3>
+          <div id="figure-list"></div>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
