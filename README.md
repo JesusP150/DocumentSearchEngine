@@ -34,7 +34,7 @@ open while using the app. Press **Ctrl+C** to stop it.
 
 ## Reference documents
 
-The button loads three original NIST PDFs (23 pages total):
+The button loads three original NIST PDFs:
 
 - [Cloud Computing Definition, SP 800-145](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf)
 - [Small Business Cybersecurity, SP 1300](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1300.pdf)
